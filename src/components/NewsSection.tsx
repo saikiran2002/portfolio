@@ -1,23 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Reveal from './Reveal'
+import Lightbox from './Lightbox'
 import { news, type NewsMedia } from '../data/content'
 
 export default function NewsSection() {
   const years = [...new Set(news.map((n) => n.year))].sort((a, b) => b - a)
   const [active, setActive] = useState<NewsMedia | null>(null)
-
-  useEffect(() => {
-    if (!active) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActive(null)
-    }
-    window.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [active])
 
   return (
     <section id="news" className="alt-bg">
@@ -64,18 +52,11 @@ export default function NewsSection() {
       </div>
 
       {active && (
-        <div className="lightbox" onClick={() => setActive(null)} role="dialog" aria-modal="true">
-          <button className="lightbox-close" aria-label="Close" onClick={() => setActive(null)}>
-            <i className="fa-solid fa-xmark" />
-          </button>
-          <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-            {active.type === 'video' ? (
-              <video src={active.url} controls autoPlay playsInline />
-            ) : (
-              <img src={active.url} alt={active.label} />
-            )}
-          </div>
-        </div>
+        <Lightbox
+          items={[{ src: active.url, alt: active.label, type: active.type }]}
+          index={0}
+          onClose={() => setActive(null)}
+        />
       )}
     </section>
   )
