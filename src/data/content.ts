@@ -390,8 +390,7 @@ export const news: NewsItem[] = [
     year: 2026,
     text: 'AI Exploration Day: A student research showcase at NJIT, where I presented my work on Human-AI collaboration for safeguarding power grids.',
     media: [
-      { label: 'Photo 1', url: 'AI_exploration_1.jpeg', type: 'photo' },
-      { label: 'Photo 2', url: 'AI_exploration_2.jpeg', type: 'photo' },
+      { label: 'Photo', url: 'AI_exploration_1.jpeg', type: 'photo' },
     ],
   },
   {
