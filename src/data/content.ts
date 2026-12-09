@@ -160,9 +160,9 @@ export const awards: Award[] = [
   {
     date: 'Sep 2026',
     category: 'Challenge',
-    title: 'First Place, IEEE VIS 2026 VisXgenAI Challenge',
+    title: 'First Place, IEEE VIS 2026 VISxGenAI Challenge',
     description:
-      'Won first place for an agentic pipeline that takes datasets and guiding questions as input and generates visual data reports as output. The work is presented at IEEE VIS 2026 in Boston.',
+      'Won first place for an agentic pipeline that takes datasets and guiding questions as input and generates visual data reports as output. The work was presented at IEEE VIS 2026 in Boston in November 2026.',
     url: 'https://ieeevis.org/year/2026/program/content/56f42275-c01f-4d71-ba53-321afb82e483/',
     detail: {
       path: 'awards/vis2026/',
@@ -341,21 +341,6 @@ export const experiences: Experience[] = [
       { text: 'Worked on validation of model-based simulations of the Weather Research & Forecast (WRF) Model by steering with different climate-science-based physics parameters.' },
     ],
   },
-  {
-    role: "Master's Student",
-    org: 'New Jersey Institute of Technology',
-    dates: 'Sep 2023 – Dec 2024',
-    location: 'Newark, NJ',
-    bullets: [
-      {
-        text: 'MS Thesis:',
-        link: {
-          label: 'Surveying the role of visual analytics in human-machine teaming',
-          url: 'https://digitalcommons.njit.edu/theses/2946/',
-        },
-      },
-    ],
-  },
 ]
 
 export const education: Education[] = [
@@ -391,6 +376,11 @@ export const education: Education[] = [
 
 export const news: NewsItem[] = [
   {
+    date: 'Nov 2026',
+    year: 2026,
+    text: 'Won first place in the IEEE VIS 2026 VISxGenAI Challenge for "Generate, Validate, Repair: Reliable Visual Data Reporting with LLM Agents", and presented the work at IEEE VIS 2026 in Boston.',
+  },
+  {
     date: 'May 2026',
     year: 2026,
     text: 'Completed my Ph.D. qualifying exam at NJIT.',
@@ -403,11 +393,6 @@ export const news: NewsItem[] = [
       { label: 'Photo 1', url: 'AI_exploration_1.jpeg', type: 'photo' },
       { label: 'Photo 2', url: 'AI_exploration_2.jpeg', type: 'photo' },
     ],
-  },
-  {
-    date: '2026',
-    year: 2026,
-    text: 'Submitted "Divide and Concur" — a multimodal, real-time Human-AI collaboration framework for safeguarding power grids — to EuroVis 2026.',
   },
   {
     date: 'Nov 2025',

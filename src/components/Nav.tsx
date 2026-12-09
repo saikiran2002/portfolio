@@ -21,7 +21,7 @@ export default function Nav() {
         <a className="brand" href="#about">
           Naga Datha Saikiran
         </a>
-        <ul className={`nav-links${open ? ' open' : ''}`}>
+        <ul id="nav-links" className={`nav-links${open ? ' open' : ''}`}>
           {LINKS.map((l) => (
             <li key={l.href}>
               <a href={l.href} onClick={() => setOpen(false)}>
@@ -34,7 +34,13 @@ export default function Nav() {
           <button id="theme-toggle" aria-label="Toggle dark mode" onClick={toggle}>
             <i className={theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun'} />
           </button>
-          <button id="hamburger" aria-label="Menu" onClick={() => setOpen((o) => !o)}>
+          <button
+            id="hamburger"
+            aria-label="Menu"
+            aria-expanded={open}
+            aria-controls="nav-links"
+            onClick={() => setOpen((o) => !o)}
+          >
             <i className="fa-solid fa-bars" />
           </button>
         </div>
