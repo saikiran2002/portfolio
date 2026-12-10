@@ -26,7 +26,19 @@ export default function NewsSection() {
                       {n.text}
                       {n.media && (
                         <div className="news-media">
-                          {n.media.map((m) => (
+                          {n.media.map((m) =>
+                            m.thumb ? (
+                              <button
+                                key={m.url}
+                                className={`media-thumb${m.type === 'video' ? ' video' : ''}`}
+                                onClick={() => setActive(m)}
+                                aria-label={`Open ${m.type}: ${m.label}`}
+                                title={m.label}
+                              >
+                                <img src={m.thumb} alt={m.label} loading="lazy" />
+                                {m.type === 'video' && <i className="fa-solid fa-play" aria-hidden="true" />}
+                              </button>
+                            ) : (
                             <button
                               key={m.url}
                               className="media-link"
@@ -40,7 +52,8 @@ export default function NewsSection() {
                               />
                               {m.label}
                             </button>
-                          ))}
+                            ),
+                          )}
                         </div>
                       )}
                     </div>

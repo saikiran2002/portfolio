@@ -126,8 +126,18 @@ nav{
   transition:background .2s,border-color .2s,color .2s;cursor:default;
 }
 .chip:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.chip-scene{cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:.45rem}
+.chip-scene{cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:.45rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .chip-scene i{font-size:.78rem;color:var(--accent)}
+/* filling bar while the Black Hole Theory chip is held (a 5 s hold opens the simulation) */
+.chip-scene{position:relative;overflow:hidden;isolation:isolate}
+.chip-hold{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:currentColor;opacity:.22;transform-origin:left center;
+  animation:chip-hold-fill linear forwards,chip-hold-show .2s .3s both;
+}
+@keyframes chip-hold-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* the bar only appears once the press has lasted a moment, so a normal click doesn't flash it */
+@keyframes chip-hold-show{from{opacity:0}to{opacity:.22}}
 .chip-scene.active,.chip-scene.active:hover{background:var(--accent);border-color:var(--accent);color:#0b0f1f}
 .chip-scene.active i{color:inherit}
 
@@ -145,7 +155,17 @@ nav{
 .pub-item .venue{color:var(--muted);font-size:.9rem;font-style:italic}
 .pub-item .authors{color:var(--muted);font-size:.9rem}
 .news-item .date{color:var(--accent);font-weight:600;font-size:.85rem;margin-right:.5rem}
-.news-media{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.news-media{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.6rem}
+.media-thumb{padding:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;cursor:zoom-in;background:none;line-height:0;transition:border-color .2s,transform .2s}
+.media-thumb img{width:96px;height:64px;object-fit:cover;display:block}
+.media-thumb:hover,.media-thumb:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
+/* a video preview carries a play badge */
+.media-thumb.video{position:relative;cursor:pointer}
+.media-thumb.video i{
+  position:absolute;top:50%;left:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;padding-left:2px;
+  font-size:.7rem;line-height:1;color:#fff;background:rgba(8,12,28,.62);border:1px solid rgba(255,255,255,.7);
+}
 .media-link{
   display:inline-flex;align-items:center;gap:.4rem;
   padding:.3rem .85rem;border-radius:999px;font-size:.83rem;font-weight:500;

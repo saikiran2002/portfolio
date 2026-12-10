@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal'
 import { SCENE_META, type Scene } from './CosmicBackground'
 import { profile } from '../data/content'
@@ -8,12 +9,26 @@ const INTEREST_SCENES: Record<string, Scene> = {
   'Space Exploration': 'space',
 }
 
+// Hidden way into the full simulation page: Shift+click the Black Hole Theory chip, or hold it for 5 s
+const SIM_SCENE: Scene = 'blackhole'
+const SIM_URL = 'lab/'
+const HOLD_MS = 5000
+
 interface HeroProps {
   scene: Scene | null
   onSceneChange: (scene: Scene | null) => void
 }
 
 export default function Hero({ scene, onSceneChange }: HeroProps) {
+  const holdTimer = useRef<number | undefined>(undefined)
+  const holdFired = useRef(false)
+  const [holding, setHolding] = useState(false) // shows the filling bar while the chip is held
+  const cancelHold = () => {
+    window.clearTimeout(holdTimer.current)
+    setHolding(false)
+  }
+  useEffect(() => cancelHold, [])
+
   return (
     <section id="about">
       <div className="container hero">
@@ -60,14 +75,45 @@ export default function Hero({ scene, onSceneChange }: HeroProps) {
                   )
                 }
                 const active = scene === target
+                const secret = target === SIM_SCENE
                 return (
                   <button
                     key={int}
-                    className={`chip chip-scene${active ? ' active' : ''}`}
+                    className={`chip chip-scene${active ? ' active' : ''}${secret && holding ? ' holding' : ''}`}
                     aria-pressed={active}
                     title={active ? 'Click to exit' : `Click for ${SCENE_META[target].label.toLowerCase()}`}
-                    onClick={() => onSceneChange(active ? null : target)}
+                    onClick={(e) => {
+                      if (holdFired.current) {
+                        holdFired.current = false // the click that ends a 5 s hold
+                        return
+                      }
+                      if (secret && e.shiftKey) {
+                        window.location.href = SIM_URL
+                        return
+                      }
+                      onSceneChange(active ? null : target)
+                    }}
+                    onPointerDown={
+                      secret
+                        ? () => {
+                            holdFired.current = false
+                            cancelHold()
+                            setHolding(true)
+                            holdTimer.current = window.setTimeout(() => {
+                              holdFired.current = true
+                              window.location.href = SIM_URL
+                            }, HOLD_MS)
+                          }
+                        : undefined
+                    }
+                    onPointerUp={secret ? cancelHold : undefined}
+                    onPointerLeave={secret ? cancelHold : undefined}
+                    onPointerCancel={secret ? cancelHold : undefined}
+                    onContextMenu={secret ? (e) => e.preventDefault() : undefined}
                   >
+                    {secret && holding && (
+                      <span className="chip-hold" style={{ animationDuration: `${HOLD_MS}ms, 200ms` }} aria-hidden />
+                    )}
                     <i className={SCENE_META[target].icon} />
                     {int}
                   </button>

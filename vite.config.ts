@@ -9,11 +9,12 @@ export default defineConfig({
   plugins: [react()],
   base: './',
   build: {
-    // each award with its own page is a separate HTML entry
+    // each award page and the physics lab are separate HTML entries
     rollupOptions: {
       input: {
         main: page('./index.html'),
         vis2026: page('./awards/vis2026/index.html'),
+        lab: page('./lab/index.html'),
       },
     },
   },

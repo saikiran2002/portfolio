@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 
 export type Scene = 'blackhole' | 'space'
 
-export const SCENE_META: Record<Scene, { label: string; icon: string; hint?: string }> = {
-  blackhole: { label: 'Black hole mode', icon: 'fa-solid fa-circle-dot', hint: 'Stir the disk with your cursor' },
+export const SCENE_META: Record<Scene, { label: string; icon: string; hint?: string; lab?: string }> = {
+  blackhole: { label: 'Black hole mode', icon: 'fa-solid fa-circle-dot', hint: 'Stir the disk with your cursor', lab: 'lab/' },
   space: { label: 'Space exploration mode', icon: 'fa-solid fa-rocket' },
 }
 

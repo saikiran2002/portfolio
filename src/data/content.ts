@@ -59,6 +59,8 @@ export interface NewsMedia {
   label: string
   url: string
   type: 'photo' | 'video'
+  /** small preview image (for a video, a frame from it): shown inline; without one the item gets a text button */
+  thumb?: string
 }
 
 export interface NewsItem {
@@ -379,6 +381,20 @@ export const news: NewsItem[] = [
     date: 'Nov 2026',
     year: 2026,
     text: 'Won first place in the IEEE VIS 2026 VISxGenAI Challenge for "Generate, Validate, Repair: Reliable Visual Data Reporting with LLM Agents", and presented the work at IEEE VIS 2026 in Boston.',
+    media: [
+      {
+        label: 'Receiving the certificate',
+        url: 'awards/vis2026/receiving-certificate.jpg',
+        thumb: 'awards/vis2026/receiving-certificate-thumb.jpg',
+        type: 'photo',
+      },
+      {
+        label: 'The VISxGenAI challenge-winner certificate',
+        url: 'awards/vis2026/certificate.jpg',
+        thumb: 'awards/vis2026/certificate-thumb.jpg',
+        type: 'photo',
+      },
+    ],
   },
   {
     date: 'May 2026',
@@ -390,7 +406,7 @@ export const news: NewsItem[] = [
     year: 2026,
     text: 'AI Exploration Day: A student research showcase at NJIT, where I presented my work on Human-AI collaboration for safeguarding power grids.',
     media: [
-      { label: 'Photo', url: 'AI_exploration_1.jpeg', type: 'photo' },
+      { label: 'Presenting at AI Exploration Day', url: 'AI_exploration_1.jpeg', thumb: 'AI_exploration_1-thumb.jpg', type: 'photo' },
     ],
   },
   {
@@ -408,15 +424,15 @@ export const news: NewsItem[] = [
     year: 2024,
     text: 'Graduated with an M.S. in Data Science from NJIT (GPA 3.91/4.0)',
     media: [
-      { label: 'Photo', url: 'MS_Graduate.jpeg', type: 'photo' },
-      { label: 'Video', url: 'MS_Graduate_video.mp4', type: 'video' },
+      { label: 'M.S. graduation', url: 'MS_Graduate.jpeg', thumb: 'MS_Graduate-thumb.jpg', type: 'photo' },
+      { label: 'M.S. graduation video', url: 'MS_Graduate_video.mp4', thumb: 'MS_Graduate_video-thumb.jpg', type: 'video' },
     ],
   },
   {
     date: 'Dec 2024',
     year: 2024,
     text: 'Successfully defended my M.S. thesis titled "Surveying the role of visual analytics in human-machine teaming" at NJIT.',
-    media: [{ label: 'Photo', url: 'MS_thesis.jpeg', type: 'photo' }],
+    media: [{ label: 'M.S. thesis defense', url: 'MS_thesis.jpeg', thumb: 'MS_thesis-thumb.jpg', type: 'photo' }],
   },
   {
     date: 'Feb 2024',
