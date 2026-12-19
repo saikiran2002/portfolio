@@ -9,6 +9,11 @@ interface KerrLabelsProps {
   diskOuter: number
   /** the Doppler labels only make sense while the effect is switched on */
   doppler: boolean
+  /**
+   * Part of the image (pixels) that another readout occupies: a box at the top left, or a strip
+   * of height h along the bottom. Labels there are left out.
+   */
+  clear?: { w: number; h: number; bottom?: boolean }
 }
 
 // Text for each feature and where its label sits relative to the point it names
@@ -29,7 +34,7 @@ const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x
  * found by tracing a few hundred photons on the CPU for the current camera (see features.ts),
  * so the labels follow the image as the spin, inclination or distance change.
  */
-export default function KerrLabels({ spin, inclination, distance, fov, diskOuter, doppler }: KerrLabelsProps) {
+export default function KerrLabels({ spin, inclination, distance, fov, diskOuter, doppler, clear }: KerrLabelsProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [aspect, setAspect] = useState(1.6)
   const [found, setFound] = useState<{ key: string; features: Features } | null>(null)
@@ -59,6 +64,14 @@ export default function KerrLabels({ spin, inclination, distance, fov, diskOuter
       const a = found!.features[id]!
       const l = LABELS[id]
       return { id, a, l, tx: clamp(a.x + l.dx, 0.14, 0.86), ty: clamp(a.y + l.dy, 0.07, 0.84) }
+    })
+    .filter((i) => {
+      if (!clear || i.id === 'shadow') return true
+      const el = ref.current
+      if (!el) return true
+      // a label is about 170 px wide and 40 px tall, centred on (tx, ty)
+      if (clear.bottom) return i.ty * el.clientHeight + 20 < el.clientHeight - clear.h
+      return i.tx * el.clientWidth - 85 > clear.w || i.ty * el.clientHeight - 20 > clear.h
     })
 
   return (

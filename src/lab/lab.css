@@ -92,11 +92,51 @@
 }
 .kerr-label small{display:block;font-weight:400;font-size:.68rem;color:rgba(220,230,250,.75)}
 .kerr-label.bare{background:none;border:none;color:rgba(220,230,250,.8);letter-spacing:.04em}
+/* Readout for a star being torn apart: top left of the image, out of the way of the drawer */
+.tde-hud{
+  position:absolute;top:.75rem;left:.75rem;z-index:1;width:min(15.5rem,calc(100% - 1.5rem));padding:.6rem .7rem .65rem;
+  color:#e6ecfa;font-size:.76rem;line-height:1.35;pointer-events:auto;
+  background:rgba(6,9,22,.66);border:1px solid rgba(230,236,250,.2);border-radius:10px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  animation:tde-hud-in .3s ease-out;
+}
+@keyframes tde-hud-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tde-hud-head{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.45rem}
+.tde-hud-head i{color:#ffc98a;font-size:.8rem;margin-top:.15rem}
+.tde-hud-head strong{display:block;font-size:.84rem}
+.tde-hud-head small{display:block;color:rgba(220,230,250,.8);font-size:.74rem}
+.tde-hud-rows{display:grid;gap:.18rem}
+.tde-hud-rows > div{display:flex;justify-content:space-between;gap:.6rem}
+.tde-hud-rows dt{color:rgba(200,212,240,.75)}
+.tde-hud-rows dd{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.tde-hud-rows dd small{display:block;font-weight:500;font-size:.7rem;color:#9db9ff}
+.tde-hud.lapsing .tde-clock dt,.tde-hud.lapsing .tde-clock dd{color:#ffc98a}
+/* ring and name that follow the incoming star (placed from the frame loop) */
+.tde-marker{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;transition:opacity .35s;will-change:transform}
+.tde-marker-ring{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,225,180,.85);box-shadow:0 0 0 1px rgba(4,6,15,.45)}
+.tde-marker-label{
+  position:absolute;left:16px;top:-27px;white-space:nowrap;font-size:.72rem;font-weight:600;color:#fdf3e2;
+  padding:.12rem .45rem;border-radius:6px;background:rgba(4,6,15,.72);border:1px solid rgba(255,225,180,.35);
+}
+.tde-marker-left .tde-marker-label{left:auto;right:16px}
+.tde-marker-below .tde-marker-label{top:9px}
+.tde-curve{margin-top:.5rem}
+.tde-curve canvas{display:block;width:100%;height:56px;border-radius:6px;background:rgba(4,6,15,.55)}
+.tde-curve figcaption{margin-top:.3rem;font-size:.68rem;line-height:1.4;color:rgba(200,212,240,.75)}
+.lab-star-btn{width:100%;justify-content:center;margin:.2rem 0 .1rem;padding:.5rem .8rem;border-color:var(--border);background:var(--bg)}
+.lab-star-btns{display:flex;gap:.4rem}
+.lab-star-btns .lab-star-btn{flex:1;padding:.5rem .3rem;white-space:nowrap}
+.lab-star-btn:disabled{opacity:.55;cursor:default}
+.lab-star-btn:disabled:hover{border-color:var(--border);color:#e6ecfa}
+.lab-star-btn:focus-visible{outline:2px solid #9db9ff;outline-offset:2px}
+.lab-note-first{margin-top:0}
+@media (prefers-reduced-motion:reduce){.tde-hud{animation:none}}
 .lab-diagram canvas{display:block;width:100%;aspect-ratio:1;border-radius:8px}
 .lab-diagram figcaption{font-size:.78rem;color:var(--muted);margin-top:.5rem;line-height:1.5}
 
 .lab-physics{padding:3rem 0 0;max-width:78ch}
 .lab-physics p{margin-bottom:1rem}
+.lab-physics .lab-sub{font-size:1.2rem;margin:2.2rem 0 .9rem}
 .lab-eq{
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;line-height:1.6;
   background:var(--bg-alt);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin:0 0 1rem;overflow-x:auto;
@@ -115,4 +155,15 @@
   .lab-stage-hint{display:none}
   .kerr-label{font-size:.62rem;padding:.12rem .35rem}
   .kerr-label small{display:none}
+  /* small screens: the star readout keeps only its essentials, as a strip along the bottom of the image */
+  .tde-hud{top:auto;bottom:2.6rem;left:.5rem;right:.5rem;width:auto;padding:.4rem .6rem .45rem;font-size:.68rem;animation:none}
+  .tde-hud .tde-more,.tde-hud-rows dd small{display:none}
+  .tde-hud-head{margin-bottom:.25rem;align-items:baseline}
+  .tde-hud-head strong,.tde-hud-head small{display:inline;font-size:.72rem}
+  .tde-hud-head small::before{content:' · '}
+  .tde-hud-rows{grid-template-columns:.85fr 1.15fr;column-gap:.9rem}
+  .tde-hud-rows dt,.tde-hud-rows dd{white-space:nowrap}
+  /* the planet readout has longer entries: they flow like words and wrap where they must */
+  .tde-planet .tde-hud-rows{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.18rem 1rem}
+  .tde-planet .tde-hud-rows > div{gap:.4rem}
 }

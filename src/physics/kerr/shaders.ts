@@ -189,6 +189,15 @@ uniform float uRout;
 uniform float uPhiCam;
 uniform float uDoppler;     // 1 = apply g, 0 = pretend g = 1 to show what it does
 uniform float uTpeak;       // display colour temperature of the hottest gas, K
+// Heat dumped into the disk by the debris of a disrupted star (see physics/tde/engine.ts): a
+// grid in (φ, ln r), each ring of it turning with the gas at its radius.
+uniform sampler2D uHeat;
+uniform float uHeatPhase[40];
+uniform float uHeatOn;
+const float HEAT_RINGS = 40.0;
+const float HEAT_LN0 = 0.1397619;   // ln 1.15
+const float HEAT_LN1 = 3.2580965;   // ln 26
+const float HEAT_GAIN = 1.5;        // emitted flux per unit of stored heat, relative to the disk's peak
 
 float hash13(vec3 p) {
   p = fract(p * 0.1031);
@@ -341,9 +350,22 @@ float particles(float r, float phi, float t, vec2 fp) {
   return d;
 }
 
-// Thermal glow of the gas at radius r, seen with redshift factor g
-vec3 diskGlow(float r, float g) {
+// Extra heat in the gas at (ln r, φ), from the grid of patches the debris has shocked
+float diskHeat(float lr, float ang) {
+  float fu = (lr - HEAT_LN0) / (HEAT_LN1 - HEAT_LN0) * (HEAT_RINGS - 1.0);
+  if (fu < 0.0 || fu > HEAT_RINGS - 1.0) return 0.0;
+  float i0 = min(floor(fu), HEAT_RINGS - 2.0);
+  int k = int(i0);
+  float h0 = texture(uHeat, vec2((ang - uHeatPhase[k]) / 6.2831853, (i0 + 0.5) / HEAT_RINGS)).r;
+  float h1 = texture(uHeat, vec2((ang - uHeatPhase[k + 1]) / 6.2831853, (i0 + 1.5) / HEAT_RINGS)).r;
+  return mix(h0, h1, fu - i0);
+}
+
+// Thermal glow of the gas at radius r, seen with redshift factor g; heat = extra energy being
+// radiated there on top of the disk's own
+vec3 diskGlow(float r, float g, float heat) {
   float F = diskFlux(r) / diskFlux(uRin * 49.0 / 36.0); // normalised at the flux peak
+  F += HEAT_GAIN * heat;                                // shock heat is radiated on top of the disk's own
   float T = uTpeak * pow(max(F, 0.0), 0.25) * g;
   // bolometric intensity ∝ g⁴ F, gently compressed so the faint side of the disk stays in range
   float I = DISK_GAIN * pow(F * pow(g, 4.0), DISK_POWER);
@@ -365,6 +387,7 @@ vec4 shadeLayer(vec4 rec, vec2 fp) {
     float path = sqrt(1.0 + min(tilt * tilt, 6.0)); // length inside the layer, relative to face-on
     float side = rec.z < 0.0 ? -1.0 : 1.0;
     float knots = particles(rec.x, ang0, uTime, fp);
+    float heat = uHeatOn > 0.5 ? diskHeat(lr0, ang0) : 0.0;
     vec3 col = vec3(0.0);
     float through = 1.0;                            // fraction of light from behind still getting through
     // three sheets of the layer, nearest the camera first: above, in and below the mid-plane
@@ -379,7 +402,7 @@ vec4 shadeLayer(vec4 rec, vec2 fp) {
       if (k == 1) rho += 0.9 * knots;               // the knots sit in the mid-plane
       float tau = DISK_OPACITY * path * (k == 1 ? 0.44 : 0.28) * rho * profile;
       float a = 1.0 - exp(-tau);
-      col += through * a * diskGlow(r, g) * (0.55 + 1.1 * min(rho, 1.8));
+      col += through * a * diskGlow(r, g, heat) * (0.55 + 1.1 * min(rho, 1.8));
       through *= 1.0 - a;
     }
     return vec4(col, 1.0 - through);
